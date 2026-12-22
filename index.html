@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TypeSprint - Typing Speed Test</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Main Header -->
+
+<header>
+    <h1>TypeSprint</h1>
+    <p>Improve your typing, one sprint at a time.</p>
+</header>
+
+<!-- Main Content -->
+
+<main>
+
+    <!-- Test Settings -->
+
+    <section class="settings">
+
+        <h2>Typing Test</h2>
+
+        <div class="test-options">
+
+            <div>
+                <label for="time-select">Time:</label>
+
+                <select id="time-select">
+                    <option value="30">30 Seconds</option>
+                    <option value="60" selected>60 Seconds</option>
+                    <option value="120">120 Seconds</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="level-select">Difficulty:</label>
+
+                <select id="level-select">
+                    <option value="easy">Easy</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Typing Information -->
+
+    <section class="typing-info">
+
+        <div class="info-box">
+            <h3 id="timer">60</h3>
+            <p>Time Left</p>
+        </div>
+
+        <div class="info-box">
+            <h3 id="wpm">0</h3>
+            <p>WPM</p>
+        </div>
+
+        <div class="info-box">
+            <h3 id="accuracy">100%</h3>
+            <p>Accuracy</p>
+        </div>
+
+        <div class="info-box">
+            <h3 id="mistakes">0</h3>
+            <p>Mistakes</p>
+        </div>
+
+        <div class="info-box">
+            <h3 id="personal-best">0</h3>
+            <p>Personal Best</p>
+            <button id="reset-best-btn">Reset Best</button>
+        </div>
+
+    </section>
+
+    <!-- Typing Area -->
+
+    <section class="typing-section">
+
+        <div id="text-display">
+
+            <!-- Paragraph will be displayed using JavaScript -->
+
+        </div>
+
+        <!-- Typing Progress -->
+
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+
+        <textarea
+            id="typing-input"
+            placeholder="Click here and start typing..."
+            spellcheck="false"
+            disabled
+        ></textarea>
+
+        <div class="typing-buttons">
+
+            <button id="start-btn">Start Test</button>
+
+            <button id="restart-btn">Restart</button>
+
+        </div>
+
+        <!-- Countdown Display -->
+
+        <p id="countdown"></p>
+
+    </section>
+
+    <!-- Result Section -->
+
+    <section class="result-section" id="result-section">
+
+        <h2>Test Results</h2>
+
+        <p>Words Per Minute: <span id="final-wpm">0</span></p>
+
+        <p>Accuracy: <span id="final-accuracy">0%</span></p>
+
+        <p>Mistakes: <span id="final-mistakes">0</span></p>
+
+        <p>Improvement: <span id="improvement">0 WPM</span></p>
+
+        <p id="accuracy-feedback">Keep practising!</p>
+
+    </section>
+
+    <!-- Typing History -->
+
+    <section class="history-section">
+
+        <h2>Typing History</h2>
+
+        <button id="clear-history-btn">Clear History</button>
+
+        <div id="history-container">
+            <p>No typing history yet.</p>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+
+<footer>
+    <p>TypeSprint - A personal typing practice project.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
