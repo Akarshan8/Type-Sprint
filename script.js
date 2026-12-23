@@ -104,6 +104,7 @@ let timeLeft = 60;
 let timer;
 let testStarted = false;
 let countdownTimer;
+let testStartTime;
 
 // Getting saved personal best
 
@@ -152,8 +153,9 @@ function startTest() {
     }
 
     testStarted = true;
+    testStartTime = Date.now();
 
-    startButton.disabled = false;
+    startButton.disabled = true;
 
     timeLeft = Number(timeSelect.value);
 
@@ -208,9 +210,33 @@ function finishTest() {
 
     testStarted = false;
 
-    // Getting current and previous WPM
+    startButton.disabled = false;
 
-    let currentWPM = Number(wpmDisplay.textContent);
+    // Calculating final WPM
+
+    let timeUsed = (Date.now() - testStartTime) / 60000;
+
+    let typedText = typingInput.value;
+    let originalText = textDisplay.textContent.trim();
+
+    let correctCharacters = 0;
+
+    for (let i = 0; i < typedText.length; i++) {
+
+        if (typedText[i] === originalText[i]) {
+            correctCharacters++;
+        }
+
+    }
+
+    let wordsTyped = correctCharacters / 5;
+    let currentWPM = 0;
+
+    if (timeUsed > 0) {
+        currentWPM = Math.round(wordsTyped / timeUsed);
+    }
+
+    wpmDisplay.textContent = currentWPM;
 
     // Checking typing accuracy and giving feedback
 
@@ -392,6 +418,12 @@ restartButton.addEventListener("click", function() {
 
 typingInput.addEventListener("input", function() {
 
+    // Checking if the test has started
+
+    if (!testStarted) {
+        return;
+    }
+
     let typedText = typingInput.value;
 
     let originalText = textDisplay.textContent.trim();
@@ -439,14 +471,14 @@ typingInput.addEventListener("input", function() {
 
     // Calculating WPM
 
-    let timeUsed = Number(timeSelect.value) - timeLeft;
+    let timeUsed = (Date.now() - testStartTime) / 60000;
 
     let wordsTyped = correctCharacters / 5;
 
     let wpm = 0;
 
     if (timeUsed > 0) {
-        wpm = (wordsTyped / timeUsed) * 60;
+        wpm = wordsTyped / timeUsed;
     }
 
     wpmDisplay.textContent = Math.round(wpm);
